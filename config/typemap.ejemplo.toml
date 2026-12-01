@@ -1,0 +1,30 @@
+# Ejemplo de mapeo explícito origen -> destino.
+# Copia este fichero y pásalo con --typemap. Orden = prioridad (primera regex que case gana).
+# Usa TOML (stdlib tomllib, sin dependencias). El target admite \1 backreferences.
+# Target especial "KEEP" = conservar tipo origen tal cual.
+
+["mysql.postgres"]
+"^TINYINT\\(1\\)$" = "BOOLEAN"
+"^TINYINT.*UNSIGNED.*$" = "SMALLINT"
+"^TINYINT.*$" = "SMALLINT"
+"^INT.*UNSIGNED.*$" = "BIGINT"
+"^INT.*$" = "INTEGER"
+"^BIGINT.*UNSIGNED.*$" = "NUMERIC(20)"   # BIGINT UNSIGNED no cabe en BIGINT PG (ver TRAMPAS)
+"^BIGINT.*$" = "BIGINT"
+"^VARCHAR\\((\\d+)\\)$" = "VARCHAR(\\1)"
+"^CHAR\\((\\d+)\\)$" = "CHAR(\\1)"
+"^.*TEXT$" = "TEXT"
+"^.*BLOB$" = "BYTEA"
+"^DATETIME.*|TIMESTAMP.*$" = "TIMESTAMP"
+"^DATE$" = "DATE"
+"^ENUM.*|SET.*$" = "TEXT"                # ENUM -> TEXT + CHECK opcional manual
+"^JSON$" = "JSONB"
+"^.*" = "TEXT"
+
+["sqlite.postgres"]
+"^INTEGER$" = "INTEGER"
+"^BIGINT$" = "BIGINT"
+"^TEXT$" = "TEXT"
+"^BLOB$" = "BYTEA"
+"^REAL$" = "DOUBLE PRECISION"
+"^.*" = "TEXT"

@@ -1,0 +1,9 @@
+[project]
+name = "dbmigrate"
+version = "1.0.0"
+description = "Migración reanudable entre bases SQL con DDL configurable, copia por lotes y verificación"
+requires-python = ">=3.11"
+dependencies = []  # cero dependencias: solo stdlib (sqlite3 + drivers opcionales)
+
+[project.scripts]
+dbmigrate = "dbmigrate.cli:main"

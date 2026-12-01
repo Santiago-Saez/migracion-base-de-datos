@@ -1,0 +1,4 @@
+*.db
+*.db-journal
+migrate_state.json
+__pycache__/
